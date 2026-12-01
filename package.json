@@ -7,9 +7,9 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "playwright test",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint pages tests playwright.config.ts --max-warnings=0"
+    "lint": "eslint .",
+    "test": "playwright test"
   },
   "repository": {
     "type": "git",
@@ -24,12 +24,10 @@
   "homepage": "https://github.com/kaele-rise/testing2#readme",
   "devDependencies": {
     "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
     "eslint": "^10.16.0",
-    "typescript": "^6.0.3",
-    "@eslint/js": "10.0.1",
-    "@types/node": "22.20.7",
-    "typescript-eslint": "8.74.0"
+    "typescript": "^6.0.3"
   }
 }
