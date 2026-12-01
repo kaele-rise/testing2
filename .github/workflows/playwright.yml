@@ -58,20 +58,22 @@ jobs:
 
     # Запуск тестов с флагом --shard
     - name: Run Playwright tests (Shard ${{ matrix.shardIndex }}/${{ matrix.shardTotal }})
+      id: tests
       run: npx playwright test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
 
     - uses: actions/upload-artifact@v4
-      if: ${{ !cancelled() }}
+      if: ${{ !cancelled() && (steps.tests.outcome == 'success' || steps.tests.outcome == 'failure') }}
       with:
         name: blob-report-${{ matrix.shardIndex }}
         path: blob-report/
+        if-no-files-found: error
         retention-days: 30
 
   # ==========================================
   # РАБОТА 3: СБОРКА ЕДИНОГО ОТЧЕТА
   # ==========================================
   merge-reports:
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && needs.playwright-tests.result != 'skipped' }}
     needs: [playwright-tests]
     runs-on: ubuntu-latest
     steps:
@@ -91,13 +93,26 @@ jobs:
         pattern: blob-report-*
         merge-multiple: true
 
+    - name: Check for blob reports
+      id: reports
+      shell: bash
+      run: |
+        if compgen -G 'all-blob-reports/*.zip' > /dev/null; then
+          echo "found=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "found=false" >> "$GITHUB_OUTPUT"
+          echo "::notice::No blob reports were produced; HTML report generation is skipped."
+        fi
+
     # Склеиваем в один HTML-отчет
     - name: Merge into HTML Report
+      if: steps.reports.outputs.found == 'true'
       run: npx playwright merge-reports --reporter html ./all-blob-reports
 
     # Загружаем единый красивый отчет
     - name: Upload HTML report
       uses: actions/upload-artifact@v4
+      if: steps.reports.outputs.found == 'true'
       with:
         name: playwright-html-report
         path: playwright-report/
