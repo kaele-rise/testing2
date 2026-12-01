@@ -10,9 +10,6 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --ext .ts"
   },
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kaele-rise/testing2.git"
