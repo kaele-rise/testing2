@@ -1,0 +1,1195 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: search.spec.ts >> TC-03: Поиск (Page Object Model) >> 4. Проверка выпадающих подсказок (Autocomplete)
+- Location: tests\search.spec.ts:30:5
+
+# Error details
+
+```
+TimeoutError: locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('.autocomplete-suggestions:visible').first() to be visible
+
+```
+
+# Page snapshot
+
+```yaml
+- main [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e6]:
+        - list [ref=e9]:
+          - listitem [ref=e10]:
+            - link "О нас" [ref=e11] [cursor=pointer]:
+              - /url: /about_us/
+          - listitem [ref=e12]:
+            - link "Доставка и оплата" [ref=e13] [cursor=pointer]:
+              - /url: /about_us/#dostavka
+          - listitem [ref=e14]:
+            - link "Контакты" [ref=e15] [cursor=pointer]:
+              - /url: /contacts/
+        - generic [ref=e16]:
+          - generic [ref=e18]:
+            - link "+7 (499) 390-23-93" [ref=e24] [cursor=pointer]:
+              - /url: tel:+74993902393
+            - link "Консультация эксперта" [ref=e26] [cursor=pointer]:
+              - /url: https://taplink.cc/planetexotic
+          - generic [ref=e29]:
+            - link [ref=e31] [cursor=pointer]:
+              - /url: https://vk.com/planetexotic
+            - link [ref=e35] [cursor=pointer]:
+              - /url: https://www.youtube.com/channel/UCypTvt9_LuFR-nuriFzQAlQ
+            - link [ref=e39] [cursor=pointer]:
+              - /url: https://t.me/Planetexotic
+      - generic [ref=e43]:
+        - generic [ref=e44]:
+          - link [ref=e46] [cursor=pointer]:
+            - /url: /
+            - img "Exotic Planet" [ref=e47]
+          - generic [ref=e51]:
+            - searchbox "Найти товары" [active] [ref=e52]: пау
+            - button "Поиск" [ref=e53] [cursor=pointer]
+        - generic [ref=e57]:
+          - link "Выбрать питомца Выбрать питомца" [ref=e59] [cursor=pointer]:
+            - /url: https://taplink.cc/planetexotic
+            - generic [ref=e60]:
+              - img "Выбрать питомца" [ref=e61]
+              - generic [ref=e62]: Выбрать питомца
+          - link "Избранное 0" [ref=e64] [cursor=pointer]:
+            - /url: /search/?_balance_type=favorites
+            - generic [ref=e65]:
+              - generic [ref=e68]: Избранное
+              - generic [ref=e69]: "0"
+          - link "Корзина 0" [ref=e71] [cursor=pointer]:
+            - /url: /cart/
+            - generic [ref=e73]:
+              - generic [ref=e76]: Корзина
+              - generic [ref=e77]: "0"
+      - list [ref=e82]:
+        - listitem [ref=e83]:
+          - generic:
+            - generic:
+              - list:
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "для эублефаров для эублефаров":
+                        - /url: /komplekty/komplekty-dlya-eublefara/
+                        - generic:
+                          - img "для эублефаров"
+                        - generic: для эублефаров
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Для капского варана Для капского варана":
+                        - /url: /komplekty/dlya-kapskogo-varana/
+                        - generic:
+                          - img "Для капского варана"
+                        - generic: Для капского варана
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Для синеязыкого сцинка Для синеязыкого сцинка":
+                        - /url: /komplekty/dlya-sineyazykogo-stsinka/
+                        - generic:
+                          - img "Для синеязыкого сцинка"
+                        - generic: Для синеязыкого сцинка
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "для полозов и молочных змей для полозов и молочных змей":
+                        - /url: /komplekty/dlya-polozov-i-molochnykh-zmey/
+                        - generic:
+                          - img "для полозов и молочных змей"
+                        - generic: для полозов и молочных змей
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "для бородатых агам для бородатых агам":
+                        - /url: /komplekty/komplekt-dlya-novichkov/
+                        - generic:
+                          - img "для бородатых агам"
+                        - generic: для бородатых агам
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "для королевских питонов для королевских питонов":
+                        - /url: /komplekty/logovo-dlya-imperatorskogo-udava/
+                        - generic:
+                          - img "для королевских питонов"
+                        - generic: для королевских питонов
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "для йеменских и пантеровых хамелеонов для йеменских и пантеровых хамелеонов":
+                        - /url: /komplekty/komplekty-dlya-khameleona/
+                        - generic:
+                          - img "для йеменских и пантеровых хамелеонов"
+                        - generic: для йеменских и пантеровых хамелеонов
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "для игуан для игуан":
+                        - /url: /komplekty/dvorets-dlya-iguany/
+                        - generic:
+                          - img "для игуан"
+                        - generic: для игуан
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "для древесных лягушек для древесных лягушек":
+                        - /url: /komplekty/dvorets-dlya-bananoeda/
+                        - generic:
+                          - img "для древесных лягушек"
+                        - generic: для древесных лягушек
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "для гекконов (бананоедов, гекконов токки, фельзум) для гекконов (бананоедов, гекконов токки, фельзум)":
+                        - /url: /komplekty/dlya-drugikh-nazemnykh-gekkonov-bananoedov-gekkonov-tokki-felzum/
+                        - generic:
+                          - img "для гекконов (бананоедов, гекконов токки, фельзум)"
+                        - generic: для гекконов (бананоедов, гекконов токки, фельзум)
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "для наземных амфибий для наземных амфибий":
+                        - /url: /komplekty/dlya-nazemnykh-amfibiy/
+                        - generic:
+                          - img "для наземных амфибий"
+                        - generic: для наземных амфибий
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "для наземного паука-птицееда для наземного паука-птицееда":
+                        - /url: /komplekty/komplekty-dlya-nazemnykh-ptitseedov-brachypelma-grammostola/
+                        - generic:
+                          - img "для наземного паука-птицееда"
+                        - generic: для наземного паука-птицееда
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "для сухопутных черепах для сухопутных черепах":
+                        - /url: /komplekty/komplekty-dlya-cherepakh/
+                        - generic:
+                          - img "для сухопутных черепах"
+                        - generic: для сухопутных черепах
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Для древесного паука-птицееда Для древесного паука-птицееда":
+                        - /url: /komplekty/komplekty-dlya-drevesnykh-paukov-avicularia-psalmopoeus/
+                        - generic:
+                          - img "Для древесного паука-птицееда"
+                        - generic: Для древесного паука-птицееда
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Авторские комплекты Авторские комплекты":
+                        - /url: /komplekty/mini-startovye-nabory/
+                        - generic:
+                          - img "Авторские комплекты"
+                        - generic: Авторские комплекты
+          - link "Готовые комплекты" [ref=e84] [cursor=pointer]:
+            - /url: /komplekty/
+        - listitem [ref=e88]:
+          - generic:
+            - generic:
+              - list:
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Змеи Змеи":
+                        - /url: /zhivotnye/zmei/
+                        - generic:
+                          - img "Змеи"
+                        - generic: Змеи
+                    - list:
+                      - listitem:
+                        - link "Королевские и молочные змеи":
+                          - /url: /zhivotnye/zmei/korolevskie-i-molochnye-zmei/
+                      - listitem:
+                        - link "Маисовые полозы":
+                          - /url: /zhivotnye/zmei/maisovye-poloza/
+                      - listitem:
+                        - link "Императорские удавы":
+                          - /url: /zhivotnye/zmei/udavy/
+                      - listitem:
+                        - link "Королевские питоны":
+                          - /url: /zhivotnye/zmei/pitony/
+                      - listitem:
+                        - link "Другие змеи":
+                          - /url: /zhivotnye/zmei/drugie-zmei/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Ящерицы Ящерицы":
+                        - /url: /zhivotnye/jashhericy/
+                        - generic:
+                          - img "Ящерицы"
+                        - generic: Ящерицы
+                    - list:
+                      - listitem:
+                        - link "Эублефары":
+                          - /url: /zhivotnye/jashhericy/eublefary/
+                      - listitem:
+                        - link "Бородатые агамы":
+                          - /url: /zhivotnye/jashhericy/agamy/
+                      - listitem:
+                        - link "Бананоеды":
+                          - /url: /zhivotnye/jashhericy/bananoedy/
+                      - listitem:
+                        - link "Хамелеоны":
+                          - /url: /zhivotnye/jashhericy/hameleony/
+                      - listitem:
+                        - link "Игуаны":
+                          - /url: /zhivotnye/jashhericy/iguany/
+                      - listitem:
+                        - link "Вараны":
+                          - /url: /zhivotnye/jashhericy/varany/
+                      - listitem:
+                        - link "Другие ящерицы":
+                          - /url: /zhivotnye/jashhericy/drugie-yashcheritsy/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Амфибии Амфибии":
+                        - /url: /zhivotnye/amfibii/
+                        - generic:
+                          - img "Амфибии"
+                        - generic: Амфибии
+                    - list:
+                      - listitem:
+                        - link "Наземные лягушки и жабы":
+                          - /url: /zhivotnye/amfibii/nazemnye-lyagushki-i-zhaby/
+                      - listitem:
+                        - link "Квакши":
+                          - /url: /zhivotnye/amfibii/kvakshi/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Членистоногие Членистоногие":
+                        - /url: /zhivotnye/spiders-ulitki-nasekomye-1/
+                        - generic:
+                          - img "Членистоногие"
+                        - generic: Членистоногие
+                    - list:
+                      - listitem:
+                        - link "Скорпионы":
+                          - /url: /zhivotnye/spiders-ulitki-nasekomye-1/skorpiony/
+                      - listitem:
+                        - link "Пауки-птицееды":
+                          - /url: /zhivotnye/spiders-ulitki-nasekomye-1/pauki-ptitseedy/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Черепахи Черепахи":
+                        - /url: /zhivotnye/cherepakhi/
+                        - generic:
+                          - img "Черепахи"
+                        - generic: Черепахи
+                    - list:
+                      - listitem:
+                        - link "Сухопутные черепахи":
+                          - /url: /zhivotnye/cherepakhi/sukhoputnye-cherepakhi/
+          - link "Животные" [ref=e89] [cursor=pointer]:
+            - /url: /zhivotnye/
+        - listitem [ref=e93]:
+          - generic:
+            - generic:
+              - list:
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Террариумы":
+                        - /url: /terrariumy/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Влажные камеры":
+                        - /url: /oborudovanie/vlazhnye-kamery/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Грунты и субстраты":
+                        - /url: /oborudovanie/substraty/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Инвентарь":
+                        - /url: /oborudovanie/inventar/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Искусственные растения на подставке":
+                        - /url: /oborudovanie/iskusstvennye-rasteniya-na-podstavke/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Искусственные растения подвесные":
+                        - /url: /oborudovanie/iskusstvennye-rasteniya-podvesnye/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Коряги и лианы":
+                        - /url: /oborudovanie/koryagi-i-liany/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Обогрев":
+                        - /url: /oborudovanie/obogrev/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Кормушки и поилки":
+                        - /url: /oborudovanie/kormushki-i-poilki/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Полив террариума":
+                        - /url: /oborudovanie/poliv-terrariuma/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Светильники":
+                        - /url: /oborudovanie/svetilniki/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Термометры и таймеры":
+                        - /url: /oborudovanie/izmeritelnye-pribory/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Укрытия и декор":
+                        - /url: /oborudovanie/ukrytiya-i-dekor/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Ультрафиолетовые лампы":
+                        - /url: /oborudovanie/osveshhenie-i-obogrev/uv-lamps/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Фоны для террариума":
+                        - /url: /oborudovanie/fony-dlya-terrariuma/
+          - link "Оборудование" [ref=e94] [cursor=pointer]:
+            - /url: /oborudovanie/
+        - listitem [ref=e98]:
+          - generic:
+            - generic:
+              - list:
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Кальций и витамины":
+                        - /url: /kaltsiy-preparaty-uborka/kaltsiy-i-vitaminy/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Кормовые грызуны":
+                        - /url: /kaltsiy-preparaty-uborka/kormovye-gryzuny/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Кормовые насекомые":
+                        - /url: /kaltsiy-preparaty-uborka/kormovye-naseko/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Кормовые смеси":
+                        - /url: /kaltsiy-preparaty-uborka/kormovye-smesi/
+                - listitem:
+                  - generic:
+                    - generic:
+                      - link "Лакомства":
+                        - /url: /kaltsiy-preparaty-uborka/lakomstva/
+          - link "Корма" [ref=e99] [cursor=pointer]:
+            - /url: /kaltsiy-preparaty-uborka/
+        - listitem [ref=e103]:
+          - link "Услуги" [ref=e104] [cursor=pointer]:
+            - /url: javascript:void(0);
+          - generic:
+            - generic:
+              - list:
+                - listitem:
+                  - link "Отель":
+                    - /url: /hotel/
+                - listitem:
+                  - link "Выезд":
+                    - /url: /vyyezd/
+                - listitem:
+                  - link "Чек-ап питомца":
+                    - /url: /check-up/
+                - listitem:
+                  - link "Подписка на корм":
+                    - /url: /podpiska-na-korm/
+        - listitem [ref=e108]:
+          - link "О нас" [ref=e109] [cursor=pointer]:
+            - /url: /about_us/
+        - listitem [ref=e111]:
+          - link "Контакты" [ref=e112] [cursor=pointer]:
+            - /url: /contacts/
+        - listitem [ref=e114]:
+          - link "Блог" [ref=e115] [cursor=pointer]:
+            - /url: https://planetexotic.ru/blogpe/
+    - generic [ref=e118]:
+      - generic [ref=e119]:
+        - generic [ref=e121]:
+          - generic [ref=e122]:
+            - generic [ref=e124]:
+              - generic: SLIDER
+              - generic [ref=e126]:
+                - generic [ref=e127]:
+                  - link [ref=e128] [cursor=pointer]:
+                    - /url: https://planetexotic.ru/komplekty/
+                  - link [ref=e129] [cursor=pointer]:
+                    - /url: https://planetexotic.ru/komplekty/optimalnyy-komplekt-dlya-krabov-krabarium/
+                  - link [ref=e130] [cursor=pointer]:
+                    - /url: https://planetexotic.ru/check-up/
+                  - link [ref=e131] [cursor=pointer]:
+                    - /url: https://planetexotic.ru/hotel/
+                - generic:
+                  - button "Previous slide" [ref=e133] [cursor=pointer]
+                  - button "Next slide" [ref=e136] [cursor=pointer]
+                - generic [ref=e139]:
+                  - button "Go to slide 1" [ref=e140] [cursor=pointer]
+                  - button "Go to slide 2" [ref=e141] [cursor=pointer]
+                  - button "Go to slide 3" [ref=e142] [cursor=pointer]
+                  - button "Go to slide 4" [ref=e143] [cursor=pointer]
+            - heading "Магазин экзотических животных \"Планета экзотики\"" [level=1] [ref=e145]
+            - generic [ref=e147]:
+              - generic [ref=e153]:
+                - generic [ref=e154]: Самый большой выбор
+                - generic [ref=e155]: Сотни питомцев и террариумов в наличии.
+              - generic [ref=e161]:
+                - generic [ref=e162]: Комплекты под ключ
+                - generic [ref=e163]: Питомец + террариум + все для ухода.
+              - generic [ref=e169]:
+                - generic [ref=e170]: Поддержка зоологов 7/7
+                - generic [ref=e171]: Отвечаем на вопросы по уходу и содержанию
+              - generic [ref=e177]:
+                - generic [ref=e178]: ZooДоставка по всей РФ
+                - generic [ref=e179]: Безопасная доставка питомцев и террариумов.
+            - generic [ref=e180]:
+              - heading "Выберите своего питомца" [level=3] [ref=e182]
+              - generic [ref=e185]:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - link:
+                          - /url: /komplekty/
+                        - generic [ref=e186]:
+                          - button "Previous slide" [disabled]
+                          - button "Next slide" [ref=e187] [cursor=pointer]
+                - generic [ref=e194]:
+                  - generic [ref=e196]:
+                    - link [ref=e197] [cursor=pointer]:
+                      - /url: /zhivotnye/jashhericy/eublefary/
+                    - link "Эублефары" [ref=e198] [cursor=pointer]:
+                      - /url: /zhivotnye/eublefary/
+                  - generic [ref=e200]:
+                    - link [ref=e201] [cursor=pointer]:
+                      - /url: /zhivotnye/jashhericy/agamy/
+                    - link "Бородатые агамы" [ref=e202] [cursor=pointer]:
+                      - /url: /zhivotnye/agamy/
+                  - generic [ref=e204]:
+                    - link [ref=e205] [cursor=pointer]:
+                      - /url: /zhivotnye/zmei/
+                    - link "Змеи" [ref=e206] [cursor=pointer]:
+                      - /url: /zhivotnye/zmei/
+                  - generic [ref=e208]:
+                    - link [ref=e209] [cursor=pointer]:
+                      - /url: /zhivotnye/jashhericy/hameleony/
+                    - link "Хамелеоны" [ref=e210] [cursor=pointer]:
+                      - /url: /zhivotnye/hameleony/
+                  - generic [ref=e212]:
+                    - link [ref=e213] [cursor=pointer]:
+                      - /url: /zhivotnye/jashhericy/
+                    - link "Ящерицы" [ref=e214] [cursor=pointer]:
+                      - /url: /zhivotnye/jashhericy/
+                  - generic [ref=e216]:
+                    - link [ref=e217] [cursor=pointer]:
+                      - /url: /zhivotnye/amfibii/
+                    - link "Амфибии" [ref=e218] [cursor=pointer]:
+                      - /url: /zhivotnye/amfibii/
+                  - generic [ref=e220]:
+                    - link [ref=e221] [cursor=pointer]:
+                      - /url: /zhivotnye/cherepakhi/
+                    - link "Черепахи" [ref=e222] [cursor=pointer]:
+                      - /url: /zhivotnye/cherepakhi/
+                  - generic [ref=e224]:
+                    - link [ref=e225] [cursor=pointer]:
+                      - /url: /zhivotnye/spiders-ulitki-nasekomye-1/
+                    - link "Пауки и скорпионы" [ref=e226] [cursor=pointer]:
+                      - /url: /zhivotnye/spiders-ulitki-nasekomye-1/
+              - button [ref=e228] [cursor=pointer]:
+                - link "Посмотреть всех питомцев" [ref=e229]:
+                  - /url: /zhivotnye
+            - generic [ref=e231]:
+              - generic: CATEGORY-PRODUCTS
+              - generic [ref=e233]:
+                - generic [ref=e237]:
+                  - link "Твой первый питомец под ключ" [ref=e238] [cursor=pointer]:
+                    - /url: /komplekty/
+                  - generic [ref=e239]:
+                    - button "Previous slide" [disabled]
+                    - button "Next slide" [ref=e240] [cursor=pointer]
+                - generic [ref=e248]:
+                  - generic [ref=e252]:
+                    - generic [ref=e253]:
+                      - link "Оптимальный комплект для древесных пауков-птицеедов" [ref=e254] [cursor=pointer]:
+                        - /url: /komplekty/optimalnyy-komplekt-dlya-drevesnykh-paukov-ptitseedov/
+                      - img "Оптимальный комплект для древесных пауков-птицеедов" [ref=e255]
+                    - link "Оптимальный комплект для древесных пауков-птицеедов" [ref=e256] [cursor=pointer]:
+                      - /url: /komplekty/optimalnyy-komplekt-dlya-drevesnykh-paukov-ptitseedov/
+                    - generic [ref=e257]: 23 915 ₽
+                    - generic [ref=e261]: В наличии
+                    - generic [ref=e266]:
+                      - generic [ref=e267]: Добавить в избранное
+                      - link "Подробнее" [ref=e274] [cursor=pointer]:
+                        - /url: /komplekty/optimalnyy-komplekt-dlya-drevesnykh-paukov-ptitseedov/
+                  - generic [ref=e279]:
+                    - link [ref=e281] [cursor=pointer]:
+                      - /url: /komplekty/komplekt-dlya-novichkov/startovyi-nabor-604040-sm-dlya-borodatoi-agamy-kapskogo-varana-i-sineyazykogo-scinka/
+                      - img "Оптимальный комплект для бородатой агамы" [ref=e286]
+                      - img "Оптимальный комплект для бородатой агамы" [ref=e292]
+                      - img "Оптимальный комплект для бородатой агамы" [ref=e298]
+                      - img "Оптимальный комплект для бородатой агамы" [ref=e304]
+                    - link "Оптимальный комплект для бородатой агамы" [ref=e306] [cursor=pointer]:
+                      - /url: /komplekty/komplekt-dlya-novichkov/startovyi-nabor-604040-sm-dlya-borodatoi-agamy-kapskogo-varana-i-sineyazykogo-scinka/
+                    - generic [ref=e307]: 70 955 ₽
+                    - generic [ref=e311]: В наличии
+                    - generic [ref=e316]:
+                      - generic [ref=e317]: Добавить в избранное
+                      - link "Подробнее" [ref=e324] [cursor=pointer]:
+                        - /url: /komplekty/komplekt-dlya-novichkov/startovyi-nabor-604040-sm-dlya-borodatoi-agamy-kapskogo-varana-i-sineyazykogo-scinka/
+                  - generic [ref=e329]:
+                    - generic: −16%
+                    - link [ref=e331] [cursor=pointer]:
+                      - /url: /komplekty/dlya-polozov-i-molochnykh-zmey/startovyi-nabor-453030-sm-dlya-polozov-i-molocnyx-zmei/
+                      - img "Оптимальный комплект для маисового полоза и молочной змеи" [ref=e336]
+                      - img "Оптимальный комплект для маисового полоза и молочной змеи" [ref=e342]
+                      - img "Оптимальный комплект для маисового полоза и молочной змеи" [ref=e348]
+                      - img "Оптимальный комплект для маисового полоза и молочной змеи" [ref=e354]
+                    - link "Оптимальный комплект для маисового полоза и молочной змеи" [ref=e356] [cursor=pointer]:
+                      - /url: /komplekty/dlya-polozov-i-molochnykh-zmey/startovyi-nabor-453030-sm-dlya-polozov-i-molocnyx-zmei/
+                    - generic [ref=e358]:
+                      - generic [ref=e359]:
+                        - generic [ref=e360]: 45 670 ₽
+                        - generic [ref=e361]: −7 530 ₽
+                      - generic [ref=e362]: 38 140 ₽
+                    - generic [ref=e364]: В наличии
+                    - generic [ref=e369]:
+                      - generic [ref=e370]: Добавить в избранное
+                      - link "Подробнее" [ref=e377] [cursor=pointer]:
+                        - /url: /komplekty/dlya-polozov-i-molochnykh-zmey/startovyi-nabor-453030-sm-dlya-polozov-i-molocnyx-zmei/
+                  - generic [ref=e382]:
+                    - generic: −10%
+                    - link [ref=e384] [cursor=pointer]:
+                      - /url: /komplekty/komplekty-dlya-khameleona/startovyi-nabor-454560-sm-dlya-iemenskogo-xameleona-do-8-mes/
+                      - img "Оптимальный комплект для йеменского и пантерового хамелеона" [ref=e389]
+                      - img "Оптимальный комплект для йеменского и пантерового хамелеона" [ref=e395]
+                      - img "Оптимальный комплект для йеменского и пантерового хамелеона" [ref=e401]
+                      - img "Оптимальный комплект для йеменского и пантерового хамелеона" [ref=e407]
+                      - img "Оптимальный комплект для йеменского и пантерового хамелеона" [ref=e413]
+                    - link "Оптимальный комплект для йеменского и пантерового хамелеона" [ref=e415] [cursor=pointer]:
+                      - /url: /komplekty/komplekty-dlya-khameleona/startovyi-nabor-454560-sm-dlya-iemenskogo-xameleona-do-8-mes/
+                    - generic [ref=e417]:
+                      - generic [ref=e418]:
+                        - generic [ref=e419]: 68 700 ₽
+                        - generic [ref=e420]: −6 950 ₽
+                      - generic [ref=e421]: 61 750 ₽
+                    - generic [ref=e423]: В наличии
+                    - generic [ref=e428]:
+                      - generic [ref=e429]: Добавить в избранное
+                      - link "Подробнее" [ref=e436] [cursor=pointer]:
+                        - /url: /komplekty/komplekty-dlya-khameleona/startovyi-nabor-454560-sm-dlya-iemenskogo-xameleona-do-8-mes/
+                  - generic [ref=e441]:
+                    - generic: −7%
+                    - link "Оптимальный комплект для королевского питона и императорского удава Оптимальный комплект для королевского питона и императорского удава Оптимальный комплект для королевского питона и императорского удава Оптимальный комплект для королевского питона и императорского удава Оптимальный комплект для королевского питона и императорского удава Оптимальный комплект для королевского питона и императорского удава еще 2 фото" [ref=e443] [cursor=pointer]:
+                      - /url: /komplekty/startovyi-nabor-604040-sm-dlya-pitonov-i-udavov/
+                      - img "Оптимальный комплект для королевского питона и императорского удава" [ref=e448]
+                      - img "Оптимальный комплект для королевского питона и императорского удава" [ref=e454]
+                      - img "Оптимальный комплект для королевского питона и императорского удава" [ref=e460]
+                      - img "Оптимальный комплект для королевского питона и императорского удава" [ref=e466]
+                      - img "Оптимальный комплект для королевского питона и императорского удава" [ref=e472]
+                      - generic [ref=e475]:
+                        - img "Оптимальный комплект для королевского питона и императорского удава" [ref=e478]
+                        - generic [ref=e479]: еще 2 фото
+                    - link "Оптимальный комплект для королевского питона и императорского удава" [ref=e485] [cursor=pointer]:
+                      - /url: /komplekty/startovyi-nabor-604040-sm-dlya-pitonov-i-udavov/
+                    - generic [ref=e487]:
+                      - generic [ref=e488]:
+                        - generic [ref=e489]: 63 600 ₽
+                        - generic [ref=e490]: −5 050 ₽
+                      - generic [ref=e491]: 58 550 ₽
+                    - generic [ref=e493]: В наличии
+                    - generic [ref=e498]:
+                      - generic [ref=e499]: Добавить в избранное
+                      - link "Подробнее" [ref=e506] [cursor=pointer]:
+                        - /url: /komplekty/startovyi-nabor-604040-sm-dlya-pitonov-i-udavov/
+                  - generic [ref=e511]:
+                    - generic: −8%
+                    - link [ref=e513] [cursor=pointer]:
+                      - /url: /komplekty/startovyi-nabor-604590-sm-dlya-zelenoi-iguany-i-xameleonov/
+                      - img "Оптимальный комплект для игуаны и древесного варана" [ref=e518]
+                      - img "Оптимальный комплект для игуаны и древесного варана" [ref=e524]
+                      - img "Оптимальный комплект для игуаны и древесного варана" [ref=e530]
+                      - img "Оптимальный комплект для игуаны и древесного варана" [ref=e536]
+                      - img "Оптимальный комплект для игуаны и древесного варана" [ref=e542]
+                      - img "Оптимальный комплект для игуаны и древесного варана" [ref=e548]
+                    - link "Оптимальный комплект для игуаны и древесного варана" [ref=e550] [cursor=pointer]:
+                      - /url: /komplekty/startovyi-nabor-604590-sm-dlya-zelenoi-iguany-i-xameleonov/
+                    - generic [ref=e552]:
+                      - generic [ref=e553]:
+                        - generic [ref=e554]: 73 200 ₽
+                        - generic [ref=e555]: −5 980 ₽
+                      - generic [ref=e556]: 67 220 ₽
+                    - generic [ref=e558]: В наличии
+                    - generic [ref=e563]:
+                      - generic [ref=e564]: Добавить в избранное
+                      - link "Подробнее" [ref=e571] [cursor=pointer]:
+                        - /url: /komplekty/startovyi-nabor-604590-sm-dlya-zelenoi-iguany-i-xameleonov/
+                  - generic [ref=e576]:
+                    - link [ref=e578] [cursor=pointer]:
+                      - /url: /komplekty/komplekty-dlya-nazemnykh-ptitseedov-brachypelma-grammostola/5149/
+                      - img "Оптимальный комплект для наземных пауков-птицеедов" [ref=e583]
+                      - img "Оптимальный комплект для наземных пауков-птицеедов" [ref=e589]
+                      - img "Оптимальный комплект для наземных пауков-птицеедов" [ref=e595]
+                      - img "Оптимальный комплект для наземных пауков-птицеедов" [ref=e601]
+                      - img "Оптимальный комплект для наземных пауков-птицеедов" [ref=e607]
+                      - img "Оптимальный комплект для наземных пауков-птицеедов" [ref=e613]
+                    - link "Оптимальный комплект для наземных пауков-птицеедов" [ref=e615] [cursor=pointer]:
+                      - /url: /komplekty/komplekty-dlya-nazemnykh-ptitseedov-brachypelma-grammostola/5149/
+                    - generic [ref=e616]: 18 620 ₽
+                    - generic [ref=e620]: В наличии
+                    - generic [ref=e625]:
+                      - generic [ref=e626]: Добавить в избранное
+                      - link "Подробнее" [ref=e633] [cursor=pointer]:
+                        - /url: /komplekty/komplekty-dlya-nazemnykh-ptitseedov-brachypelma-grammostola/5149/
+                  - generic [ref=e638]:
+                    - generic: −12%
+                    - link [ref=e640] [cursor=pointer]:
+                      - /url: /komplekty/startovyi-nabor-303045-sm-dlya-bananoedov-i-drevesnyx-lyagusek/
+                      - img "Оптимальный комплект для древесных лягушек" [ref=e645]
+                      - img "Оптимальный комплект для древесных лягушек" [ref=e651]
+                      - img "Оптимальный комплект для древесных лягушек" [ref=e657]
+                      - img "Оптимальный комплект для древесных лягушек" [ref=e663]
+                      - img "Оптимальный комплект для древесных лягушек" [ref=e669]
+                      - img "Оптимальный комплект для древесных лягушек" [ref=e675]
+                    - link "Оптимальный комплект для древесных лягушек" [ref=e677] [cursor=pointer]:
+                      - /url: /komplekty/startovyi-nabor-303045-sm-dlya-bananoedov-i-drevesnyx-lyagusek/
+                    - generic [ref=e679]:
+                      - generic [ref=e680]:
+                        - generic [ref=e681]: 43 500 ₽
+                        - generic [ref=e682]: −5 300 ₽
+                      - generic [ref=e683]: 38 200 ₽
+                    - generic [ref=e685]: В наличии
+                    - generic [ref=e690]:
+                      - generic [ref=e691]: Добавить в избранное
+                      - link "Подробнее" [ref=e698] [cursor=pointer]:
+                        - /url: /komplekty/startovyi-nabor-303045-sm-dlya-bananoedov-i-drevesnyx-lyagusek/
+                  - generic [ref=e703]:
+                    - link [ref=e705] [cursor=pointer]:
+                      - /url: /komplekty/startovyi-nabor-604040-sm-dlya-suxoputnyx-cerepax/
+                      - img "Оптимальный комплект для сухопутной черепахи" [ref=e710]
+                      - img "Оптимальный комплект для сухопутной черепахи" [ref=e716]
+                      - img "Оптимальный комплект для сухопутной черепахи" [ref=e722]
+                      - img "Оптимальный комплект для сухопутной черепахи" [ref=e728]
+                      - img "Оптимальный комплект для сухопутной черепахи" [ref=e734]
+                    - link "Оптимальный комплект для сухопутной черепахи" [ref=e736] [cursor=pointer]:
+                      - /url: /komplekty/startovyi-nabor-604040-sm-dlya-suxoputnyx-cerepax/
+                    - generic [ref=e737]: 68 700 ₽
+                    - generic [ref=e741]: В наличии
+                    - generic [ref=e746]:
+                      - generic [ref=e747]: Добавить в избранное
+                      - link "Подробнее" [ref=e754] [cursor=pointer]:
+                        - /url: /komplekty/startovyi-nabor-604040-sm-dlya-suxoputnyx-cerepax/
+                  - generic [ref=e759]:
+                    - generic [ref=e760]:
+                      - link "Оптимальный комплект для гекконов" [ref=e761] [cursor=pointer]:
+                        - /url: /komplekty/dlya-drugikh-nazemnykh-gekkonov-bananoedov-gekkonov-tokki-felzum/komplekt-dlya-gekkona-toki-premium/
+                      - img "Оптимальный комплект для гекконов" [ref=e762]
+                    - link "Оптимальный комплект для гекконов" [ref=e763] [cursor=pointer]:
+                      - /url: /komplekty/dlya-drugikh-nazemnykh-gekkonov-bananoedov-gekkonov-tokki-felzum/komplekt-dlya-gekkona-toki-premium/
+                    - generic [ref=e765]:
+                      - generic [ref=e766]:
+                        - generic [ref=e767]: 55 700 ₽
+                        - generic [ref=e768]: −1 850 ₽
+                      - generic [ref=e769]: 53 850 ₽
+                    - generic [ref=e771]: В наличии
+                    - generic [ref=e776]:
+                      - generic [ref=e777]: Добавить в избранное
+                      - link "Подробнее" [ref=e784] [cursor=pointer]:
+                        - /url: /komplekty/dlya-drugikh-nazemnykh-gekkonov-bananoedov-gekkonov-tokki-felzum/komplekt-dlya-gekkona-toki-premium/
+                  - generic [ref=e789]:
+                    - generic [ref=e790]:
+                      - link "Оптимальный комплект для синеязыкого сцинка" [ref=e791] [cursor=pointer]:
+                        - /url: /komplekty/dlya-sineyazykogo-stsinka/sineyazykovyy-stsink-1/
+                      - img "Оптимальный комплект для синеязыкого сцинка" [ref=e792]
+                    - link "Оптимальный комплект для синеязыкого сцинка" [ref=e793] [cursor=pointer]:
+                      - /url: /komplekty/dlya-sineyazykogo-stsinka/sineyazykovyy-stsink-1/
+                    - generic [ref=e794]: 72 390 ₽
+                    - generic [ref=e798]: В наличии
+                    - generic [ref=e803]:
+                      - generic [ref=e804]: Добавить в избранное
+                      - link "Подробнее" [ref=e811] [cursor=pointer]:
+                        - /url: /komplekty/dlya-sineyazykogo-stsinka/sineyazykovyy-stsink-1/
+                  - generic [ref=e816]:
+                    - generic:
+                      - generic: −18%
+                      - generic: Хит продаж
+                    - link [ref=e818] [cursor=pointer]:
+                      - /url: /komplekty/komplekty-dlya-eublefara/startovyi-nabor-453030-sm-dlya-eublefarov-i-nazemnyx-gekkonov/
+                      - img "Оптимальный комплект для эублефаров" [ref=e823]
+                      - img "Оптимальный комплект для эублефаров" [ref=e829]
+                      - img "Оптимальный комплект для эублефаров" [ref=e835]
+                    - link "Оптимальный комплект для эублефаров" [ref=e837] [cursor=pointer]:
+                      - /url: /komplekty/komplekty-dlya-eublefara/startovyi-nabor-453030-sm-dlya-eublefarov-i-nazemnyx-gekkonov/
+                    - generic [ref=e839]:
+                      - generic [ref=e840]:
+                        - generic [ref=e841]: 55 450 ₽
+                        - generic [ref=e842]: −10 210 ₽
+                      - generic [ref=e843]: 45 240 ₽
+                    - generic [ref=e845]: В наличии
+                    - generic [ref=e850]:
+                      - generic [ref=e851]: Добавить в избранное
+                      - link "Подробнее" [ref=e858] [cursor=pointer]:
+                        - /url: /komplekty/komplekty-dlya-eublefara/startovyi-nabor-453030-sm-dlya-eublefarov-i-nazemnyx-gekkonov/
+                  - generic [ref=e863]:
+                    - link "Оптимальный комплект для варана Оптимальный комплект для варана Оптимальный комплект для варана Оптимальный комплект для варана Оптимальный комплект для варана Оптимальный комплект для варана еще 2 фото" [ref=e865] [cursor=pointer]:
+                      - /url: /komplekty/dlya-kapskogo-varana/startovyi-nabor-904545-sm-dlya-borodatoi-agamy-kapskogo-varana-i-sineyazykogo-scinka/
+                      - img "Оптимальный комплект для варана" [ref=e870]
+                      - img "Оптимальный комплект для варана" [ref=e876]
+                      - img "Оптимальный комплект для варана" [ref=e882]
+                      - img "Оптимальный комплект для варана" [ref=e888]
+                      - img "Оптимальный комплект для варана" [ref=e894]
+                      - generic [ref=e897]:
+                        - img "Оптимальный комплект для варана" [ref=e900]
+                        - generic [ref=e901]: еще 2 фото
+                    - link "Оптимальный комплект для варана" [ref=e907] [cursor=pointer]:
+                      - /url: /komplekty/dlya-kapskogo-varana/startovyi-nabor-904545-sm-dlya-borodatoi-agamy-kapskogo-varana-i-sineyazykogo-scinka/
+                    - generic [ref=e908]: 95 720 ₽
+                    - generic [ref=e912]: В наличии
+                    - generic [ref=e917]:
+                      - generic [ref=e918]: Добавить в избранное
+                      - link "Подробнее" [ref=e925] [cursor=pointer]:
+                        - /url: /komplekty/dlya-kapskogo-varana/startovyi-nabor-904545-sm-dlya-borodatoi-agamy-kapskogo-varana-i-sineyazykogo-scinka/
+                  - generic [ref=e930]:
+                    - link "Оптимальный комплект для наземных амфибий Оптимальный комплект для наземных амфибий Оптимальный комплект для наземных амфибий Оптимальный комплект для наземных амфибий Оптимальный комплект для наземных амфибий Оптимальный комплект для наземных амфибий еще 1 фото" [ref=e932] [cursor=pointer]:
+                      - /url: /komplekty/dlya-nazemnykh-amfibiy/startovyi-nabor-453030-sm-dlya-nazemnyx-lyagusek/
+                      - img "Оптимальный комплект для наземных амфибий" [ref=e937]
+                      - img "Оптимальный комплект для наземных амфибий" [ref=e943]
+                      - img "Оптимальный комплект для наземных амфибий" [ref=e949]
+                      - img "Оптимальный комплект для наземных амфибий" [ref=e955]
+                      - img "Оптимальный комплект для наземных амфибий" [ref=e961]
+                      - generic [ref=e964]:
+                        - img "Оптимальный комплект для наземных амфибий" [ref=e967]
+                        - generic [ref=e968]: еще 1 фото
+                    - link "Оптимальный комплект для наземных амфибий" [ref=e974] [cursor=pointer]:
+                      - /url: /komplekty/dlya-nazemnykh-amfibiy/startovyi-nabor-453030-sm-dlya-nazemnyx-lyagusek/
+                    - generic [ref=e975]: 45 550 ₽
+                    - generic [ref=e979]: В наличии
+                    - generic [ref=e984]:
+                      - generic [ref=e985]: Добавить в избранное
+                      - link "Подробнее" [ref=e992] [cursor=pointer]:
+                        - /url: /komplekty/dlya-nazemnykh-amfibiy/startovyi-nabor-453030-sm-dlya-nazemnyx-lyagusek/
+                  - generic [ref=e997]:
+                    - link "Крабариум с живыми растениями Крабариум с живыми растениями Крабариум с живыми растениями Крабариум с живыми растениями Крабариум с живыми растениями Крабариум с живыми растениями еще 1 фото" [ref=e999] [cursor=pointer]:
+                      - /url: /komplekty/optimalnyy-komplekt-dlya-krabov-krabarium/
+                      - img "Крабариум с живыми растениями" [ref=e1004]
+                      - img "Крабариум с живыми растениями" [ref=e1010]
+                      - img "Крабариум с живыми растениями" [ref=e1016]
+                      - img "Крабариум с живыми растениями" [ref=e1022]
+                      - img "Крабариум с живыми растениями" [ref=e1028]
+                      - generic [ref=e1031]:
+                        - img "Крабариум с живыми растениями" [ref=e1034]
+                        - generic [ref=e1035]: еще 1 фото
+                    - link "Крабариум с живыми растениями" [ref=e1041] [cursor=pointer]:
+                      - /url: /komplekty/optimalnyy-komplekt-dlya-krabov-krabarium/
+                    - generic [ref=e1042]: 12 990 ₽
+                    - generic [ref=e1046]: В наличии
+                    - generic [ref=e1051]:
+                      - generic [ref=e1052]: Добавить в избранное
+                      - link "Подробнее" [ref=e1059] [cursor=pointer]:
+                        - /url: /komplekty/optimalnyy-komplekt-dlya-krabov-krabarium/
+            - generic [ref=e1062]:
+              - heading "Почему планета экзотики?" [level=3] [ref=e1064]
+              - generic [ref=e1066]:
+                - generic [ref=e1071]:
+                  - generic [ref=e1072]: 11 лет на рынке
+                  - generic [ref=e1073]: Опыт и доверие
+                - generic [ref=e1078]:
+                  - generic [ref=e1079]: 15 000 заказов в год
+                  - generic [ref=e1080]: Тысячи довольных террариумистов
+                - generic [ref=e1085]:
+                  - generic [ref=e1086]: Собственное производство террариумов
+                  - generic [ref=e1087]: Гарантия качества
+                - generic [ref=e1092]:
+                  - generic [ref=e1093]: Доставка по всей России
+                  - generic [ref=e1094]: Надежные поставки каждый месяц
+            - generic [ref=e1095]:
+              - generic [ref=e1096]:
+                - heading "Нам доверяют" [level=3] [ref=e1098]
+                - generic [ref=e1100]:
+                  - generic [ref=e1102]:
+                    - generic [ref=e1103]:
+                      - generic [ref=e1104]: ️
+                      - generic [ref=e1106]:
+                        - generic [ref=e1107]: Наши отзывы на картах
+                        - generic [ref=e1109]:
+                          - iframe [ref=e1110]:
+                            - generic [ref=f2e2]:
+                              - generic [ref=f2e3]:
+                                - link "Планета экзотики" [ref=f2e4] [cursor=pointer]:
+                                  - /url: https://yandex.ru/maps/org/planeta_ekzotiki/76415813501?utm_source=maps-reviews-widget&utm_medium=reviews&utm_content=org-name
+                                - generic [ref=f2e5]:
+                                  - paragraph [ref=f2e6]: 5,0
+                                  - generic [ref=f2e7]:
+                                    - list [ref=f2e9]:
+                                      - listitem [ref=f2e10]
+                                      - listitem [ref=f2e11]
+                                      - listitem [ref=f2e12]
+                                      - listitem [ref=f2e13]
+                                      - listitem [ref=f2e14]
+                                    - link "848 отзывов • 1905 оценок" [ref=f2e15] [cursor=pointer]:
+                                      - /url: https://yandex.ru/maps/org/planeta_ekzotiki/76415813501/reviews?utm_source=maps-reviews-widget&utm_medium=reviews&utm_content=rating
+                                - link [ref=f2e17] [cursor=pointer]:
+                                  - /url: https://yandex.ru/maps?utm_source=maps-reviews-widget&utm_medium=reviews&utm_content=logo
+                              - generic [ref=f2e18]:
+                                - paragraph [ref=f2e19]: Поставьте нам оценку
+                                - link "Оставить отзыв" [ref=f2e20] [cursor=pointer]:
+                                  - /url: https://yandex.ru/maps/org/planeta_ekzotiki/76415813501/reviews?utm_source=maps-reviews-widget&utm_medium=reviews&utm_content=add_review&add-review
+                              - generic [ref=f2e21]:
+                                - generic [ref=f2e22]:
+                                  - generic [ref=f2e24]:
+                                    - paragraph [ref=f2e25]: Вероника Трубникова
+                                    - paragraph [ref=f2e26]: 23 июня
+                                  - list [ref=f2e28]:
+                                    - listitem [ref=f2e29]
+                                    - listitem [ref=f2e30]
+                                    - listitem [ref=f2e31]
+                                    - listitem [ref=f2e32]
+                                    - listitem [ref=f2e33]
+                                  - paragraph [ref=f2e34]:
+                                    - text: Очень ответственный подход и внимание к деталям. Мы новички в змеях, здесь нам помогли выбрать все необходимое, собрали великолепный террариум и окружили нашу змейку и нас вниманием и заботой. Благодаря команде Планеты Экзотики мы приобрели уверенность, что справимся и нашей змейке будет хорошо и уютно, а в случае любых вопросов всегда можно будет все уточнить. Большое вам спасибо!! Желаем вам процветания.
+                                    - paragraph [ref=f2e35]:
+                                      - text: ...
+                                      - link "ещё" [ref=f2e36] [cursor=pointer]:
+                                        - /url: https://yandex.ru/maps/org/planeta_ekzotiki/76415813501/reviews?utm_source=maps-reviews-widget&utm_medium=reviews&utm_content=read-more
+                                - generic [ref=f2e37]:
+                                  - generic [ref=f2e39]:
+                                    - paragraph [ref=f2e40]: Екатерина Степанова
+                                    - paragraph [ref=f2e41]: 1 ноября
+                                  - list [ref=f2e43]:
+                                    - listitem [ref=f2e44]
+                                    - listitem [ref=f2e45]
+                                    - listitem [ref=f2e46]
+                                    - listitem [ref=f2e47]
+                                    - listitem [ref=f2e48]
+                                  - paragraph [ref=f2e49]:
+                                    - text: Лучшие из лучших! После переезда на проспект Мира магазин стал еще уютнее, чем был. Отличный состав продавцов-консультантов, готовых ответить на любой вопрос и подробно объяснить все нюансы содержания, ухода и кормления экзотических созданий. Мой эублефар дома появился Планете Экзотики, корма второй год также покупаю здесь. В наличии живые и замороженные насекомые, и эушка с радостью их уплетает. Планета Экзотики это не просто разовый магазин-питомник для приобретения своего домашнкго дракона, но и место, куда хочется возвращаться снова и снова!
+                                    - paragraph [ref=f2e50]:
+                                      - text: ...
+                                      - link "ещё" [ref=f2e51] [cursor=pointer]:
+                                        - /url: https://yandex.ru/maps/org/planeta_ekzotiki/76415813501/reviews?utm_source=maps-reviews-widget&utm_medium=reviews&utm_content=read-more
+                                - generic [ref=f2e52]:
+                                  - generic [ref=f2e54]:
+                                    - paragraph [ref=f2e55]: Наталья Конькова
+                                    - paragraph [ref=f2e56]: 13 сентября
+                                  - list [ref=f2e58]:
+                                    - listitem [ref=f2e59]
+                                    - listitem [ref=f2e60]
+                                    - listitem [ref=f2e61]
+                                    - listitem [ref=f2e62]
+                                    - listitem [ref=f2e63]
+                                  - paragraph [ref=f2e64]:
+                                    - text: Отличный магазин для любителей рептилий и экзотических паучков. Можно купить как само животное, так и всё необходимое для ухода за ним. Рекомендую посетить с детьми- где еще вы им покажете столько разнообразных ящерок и змеек. Животные ухоженые, в хорошем настроении, не прячутся
+                                    - paragraph [ref=f2e65]:
+                                      - text: ...
+                                      - link "ещё" [ref=f2e66] [cursor=pointer]:
+                                        - /url: https://yandex.ru/maps/org/planeta_ekzotiki/76415813501/reviews?utm_source=maps-reviews-widget&utm_medium=reviews&utm_content=read-more
+                                - generic [ref=f2e67]:
+                                  - generic [ref=f2e69]:
+                                    - paragraph [ref=f2e70]: Katerina Augenblick
+                                    - paragraph [ref=f2e71]: 28 октября
+                                  - list [ref=f2e73]:
+                                    - listitem [ref=f2e74]
+                                    - listitem [ref=f2e75]
+                                    - listitem [ref=f2e76]
+                                    - listitem [ref=f2e77]
+                                    - listitem [ref=f2e78]
+                                  - paragraph [ref=f2e79]:
+                                    - text: Хороший магазин, заказала крабариум с крабиками, по телефону быстро ответили и полностью проконсультироват, как и в чате отвечали на все вопросы, даже после покупки на связи. Очень приятное общение, немного задержали изготовление, но не критично, быстро доставили, курьеру отдельное спасибо, помог открыть коробку, так как упаковали на совесть, чтобы точно ничего не повредилось! Видила отзыв, что здесь отдельная экзотическая арифметика, так и получилось. Заказывала двух парнишек, а бонусом приехал детский сад из трёх мини крабиков. Сильно растерялась, но ничего, буду ответственной многодетной мамой. В общем магазин рекомендую, все отлично, спасибо за новых чудесных питомцев!!! ❤
+                                    - paragraph [ref=f2e80]:
+                                      - text: ...
+                                      - link "ещё" [ref=f2e81] [cursor=pointer]:
+                                        - /url: https://yandex.ru/maps/org/planeta_ekzotiki/76415813501/reviews?utm_source=maps-reviews-widget&utm_medium=reviews&utm_content=read-more
+                                - generic [ref=f2e82]:
+                                  - generic [ref=f2e84]:
+                                    - paragraph [ref=f2e85]: Светлана Смит
+                                    - paragraph [ref=f2e86]: 25 августа 2025
+                                  - list [ref=f2e88]:
+                                    - listitem [ref=f2e89]
+                                    - listitem [ref=f2e90]
+                                    - listitem [ref=f2e91]
+                                    - listitem [ref=f2e92]
+                                    - listitem [ref=f2e93]
+                                  - paragraph [ref=f2e94]:
+                                    - text: Так, стоит дать вводные - у нас в феврале 24 завелся чудесный малыш - бородатая агама Йода. Купили с рук на Авито, «в нагрузку» к террариуму. Корм надо было где то покупать и несмотря на то, что живем на другом конце города, решение заказывать из этого магазина - стало судьбоносным, как бы пафосно не прозвучало. Мало того, что быстро начавшие ломаться то лампы УФ (сама система, а не лампа накаливания), то перегорать нагревательные лампы - сделанный специалист с авито террариум рассыпался на глазах. Так что было принято решение заказать новый в этом магазине. Кроме широкого ассортимента необходимых продуктов на сайте магазина, в самом магазине работают вежливые и чуткие продавцы/консультанты, которые «болеют» своим делом и всегда подскажут и посоветуют по запросу. Также оказалось, что в магазине действует «гостишка» для питомцев, так что уже второй раз не болит голова к кому из родственников и друзей на время подселить малыша, когда с семьей уезжаем из города. Рекомендую магазин и его сотрудников - сделайте себе одолжение и обратите внимание именно на них, ведь доставка существует и быстрая, а курьеры - всегда очень вежливые и классные люди.
+                                    - paragraph [ref=f2e95]:
+                                      - text: ...
+                                      - link "ещё" [ref=f2e96] [cursor=pointer]:
+                                        - /url: https://yandex.ru/maps/org/planeta_ekzotiki/76415813501/reviews?utm_source=maps-reviews-widget&utm_medium=reviews&utm_content=read-more
+                              - link "Больше отзывов на Яндекс Картах" [ref=f2e98] [cursor=pointer]:
+                                - /url: https://yandex.ru/maps/org/planeta_ekzotiki/76415813501/reviews?utm_source=maps-reviews-widget&utm_medium=reviews&utm_content=more-reviews
+                          - link "Планета экзотики на карте Москвы — Яндекс Карты" [ref=e1111] [cursor=pointer]:
+                            - /url: https://yandex.ru/maps/org/planeta_ekzotiki/76415813501/reviews/
+                    - generic [ref=e1115]:
+                      - generic [ref=e1116]: ★★★★★
+                      - generic [ref=e1117]: Вероника Трубникова
+                      - generic [ref=e1118]: 23 июня 2026
+                      - paragraph [ref=e1119]: "\" Очень ответственный подход и внимание к деталям. Мы новички в змеях, здесь нам помогли выбрать все необходимое, собрали великолепный террариум и окружили нашу змейку и нас вниманием и заботой. Благодаря команде Планеты Экзотики мы приобрели уверенность, что справимся и нашей змейке будет хорошо и уютно, а в случае любых вопросов всегда можно будет все уточнить. Большое вам спасибо!! Желаем вам процветания. \""
+                      - link "Читать весь отзыв на Яндекс" [ref=e1121] [cursor=pointer]:
+                        - /url: https://yandex.ru/maps/org/1685060502/reviews?reviews%5BpublicId%5D=rud5k72myh0370ncwn3z7hjz0m&si=r20253mqyd66bn9a23yjzgma60&utm_source=review
+                    - generic [ref=e1122]:
+                      - generic [ref=e1123]: ️
+                      - generic [ref=e1125]:
+                        - generic [ref=e1126]: ★★★★★
+                        - generic [ref=e1127]: Владимир Светлов
+                        - generic [ref=e1128]: 14 сентября 2025
+                        - paragraph [ref=e1129]: "\" Купил свою первую ящерицу -пятнистого геккона эублефара ? Шикарный магазин , приятные сотрудники , большой выбор животных и всего необходимого оборудования для их содержания. Сотрудник Катя очень милая девушка, которая спокойно отвечала на все мои вопросы и давала четкую подробную инструкцию и информацию по тонкостям взаимодействия с эублефаром . Очень хорошие и качественные террариумные комплекты для содержания всех видов рептилий , большой выбор кормов и разнообразных витаминов /минералов для животных . Ящерка приехала с доставкой на дом, все отличного качества ! Большое спасибо!❤️ \""
+                        - link "Читать весь отзыв на Яндекс" [ref=e1131] [cursor=pointer]:
+                          - /url: https://yandex.ru/maps/org/1685060502/reviews?reviews%5BpublicId%5D=q9e5j8ehqyhf15hqj5hkce8bn8&si=r20253mqyd66bn9a23yjzgma60&utm_source=review
+                    - generic [ref=e1135]:
+                      - generic [ref=e1136]: ★★★★★
+                      - generic [ref=e1137]: Светлана Смит
+                      - generic [ref=e1138]: 25 августа 2025
+                      - paragraph [ref=e1139]: "\" Так, стоит дать вводные - у нас в феврале 24 завелся чудесный малыш - бородатая агама Йода. Купили с рук на Авито, «в нагрузку» к террариуму. Корм надо было где то покупать и несмотря на то, что живем на другом конце города, решение заказывать из этого магазина - стало судьбоносным, как бы пафосно не прозвучало. Мало того, что быстро начавшие ломаться то лампы УФ (сама система, а не лампа накаливания), то перегорать нагревательные лампы - сделанный специалист с авито террариум рассыпался на глазах. Так что было принято решение заказать новый в этом магазине. Кроме широкого ассортимента необходимых продуктов на сайте магазина, в самом магазине работают вежливые и чуткие продавцы/консультанты, которые «болеют» своим делом и всегда подскажут и посоветуют по запросу. Также оказалось, что в магазине действует «гостишка» для питомцев, так что уже второй раз не болит голова к кому из родственников и друзей на время подселить малыша, когда с семьей уезжаем из города. Рекомендую магазин и его сотрудников - сделайте себе одолжение и обратите внимание именно на них, ведь доставка существует и быстрая, а курьеры - всегда очень вежливые и классные люди. \""
+                      - link "Читать весь отзыв на Яндекс" [ref=e1141] [cursor=pointer]:
+                        - /url: https://yandex.ru/maps/org/1685060502/reviews?reviews%5BpublicId%5D=080cu7k6ghygbtc2xufy713u4c&si=r20253mqyd66bn9a23yjzgma60&utm_source=review
+                    - generic [ref=e1145]:
+                      - generic [ref=e1146]: ★★★★★
+                      - generic [ref=e1147]: Вероника Трубникова
+                      - generic [ref=e1148]: 23 июня 2026
+                      - paragraph [ref=e1149]: "\" Очень ответственный подход и внимание к деталям. Мы новички в змеях, здесь нам помогли выбрать все необходимое, собрали великолепный террариум и окружили нашу змейку и нас вниманием и заботой. Благодаря команде Планеты Экзотики мы приобрели уверенность, что справимся и нашей змейке будет хорошо и уютно, а в случае любых вопросов всегда можно будет все уточнить. Большое вам спасибо!! Желаем вам процветания. \""
+                      - link "Читать весь отзыв на Яндекс" [ref=e1151] [cursor=pointer]:
+                        - /url: https://yandex.ru/maps/org/1685060502/reviews?reviews%5BpublicId%5D=rud5k72myh0370ncwn3z7hjz0m&si=r20253mqyd66bn9a23yjzgma60&utm_source=review
+                    - generic [ref=e1155]:
+                      - generic [ref=e1156]: ★★★★★
+                      - generic [ref=e1157]: fallen king
+                      - generic [ref=e1158]: 5 августа 2025
+                      - paragraph [ref=e1159]: "\" В феврале приобрели птицееда, альбу. Малыш очень хорошо прижился дома, уже на 5-6 линьке. Цены выгодные а персонал очень приятный и яркий, сам магазин тоже очень приятно обустроен. В будущем, может, еще купим паука тут. :-) очень сильно люблю своего питомца, и ни разу не жалею о покупке. Очень интересный опыт... \""
+                      - link "Читать весь отзыв на Яндекс" [ref=e1161] [cursor=pointer]:
+                        - /url: https://yandex.ru/maps/org/1685060502/reviews?reviews%5BpublicId%5D=3qqnpmhv08xe69kcdxb452he0w&si=r20253mqyd66bn9a23yjzgma60&utm_source=review
+                    - generic [ref=e1165]:
+                      - generic [ref=e1166]: ★★★★★
+                      - generic [ref=e1167]: Анна
+                      - generic [ref=e1168]: 27 марта 2025
+                      - paragraph [ref=e1169]: "\" Классный магазин с хорошими ценами и ассортиментом. Консультации отличные, иногда есть возможность пощупать будущего питомца. Есть штуки, которые редко где бывают, включая живность. Приятный магазин, рекомендую. \""
+                      - link "Читать весь отзыв на Яндекс" [ref=e1171] [cursor=pointer]:
+                        - /url: https://yandex.ru/maps/org/1685060502/reviews?reviews%5BpublicId%5D=27ha9abjhkte2d1c2ek4203vhm&si=r20253mqyd66bn9a23yjzgma60&utm_source=review
+                    - generic [ref=e1175]:
+                      - generic [ref=e1176]: ★★★★★
+                      - generic [ref=e1177]: Владислав
+                      - generic [ref=e1178]: 9 апреля 2025
+                      - paragraph [ref=e1179]: "\" Если хочется что то новое, добро пожаловать в «Планету экзотики», очень много видов насекомых и рептилий ЭКЗОТИЧЕСКИХ. В общем классное мето, здесь можно и как просто походить посмотреть так и купить. Есть много экскурсий для детей и взрослых обязательно схожу Если есть какие то вопросы можете спросить ребят, все расскажу покажут и дадут подержать на руках вообщем классное мето \""
+                      - link "Читать весь отзыв на Яндекс" [ref=e1181] [cursor=pointer]:
+                        - /url: https://yandex.ru/maps/org/1685060502/reviews?reviews%5BpublicId%5D=u5wknpcu2h184m3h1u14jw3j0r&si=r20253mqyd66bn9a23yjzgma60&utm_source=review
+                    - generic [ref=e1182]:
+                      - generic [ref=e1183]: И
+                      - generic [ref=e1184]:
+                        - generic [ref=e1185]: ★★★★★
+                        - generic [ref=e1186]: Игорь
+                        - generic [ref=e1187]: 1 июня 2025
+                        - paragraph [ref=e1188]: "\" Выражаю искреннюю благодарность коллективу этого уютного зоомагазина, а именно Анастасии и Ирине, за творческий подход к клиенту, а также отдельно благодарны Ульяне за заботу о питомцах, грамотное консультирование, тёплое отношение к людям и деловой подход к каждому клиенту. Это человек, который может рассказать о змеях очень многое. В магазине действительно большой выбор змей, есть черепахи, лягушки, хамелеон и даже пауки. И прежде чем искать куда ехать за питомцем, советую заглянуть в этот скромный магазин на Кирпичной 29. \""
+                        - link "Читать весь отзыв на Яндекс" [ref=e1190] [cursor=pointer]:
+                          - /url: https://yandex.ru/maps/org/1685060502/reviews?reviews%5BpublicId%5D=nqfzwumtmz5hzdrwr2km4ca84r&si=r20253mqyd66bn9a23yjzgma60&utm_source=review
+                    - generic [ref=e1194]:
+                      - generic [ref=e1195]: ★★★★★
+                      - generic [ref=e1196]: Яна
+                      - generic [ref=e1197]: 15 августа 2024
+                      - paragraph [ref=e1198]: "\" Мы с семьей стали обладателями очаровательного йеменского хамелеона благодаря вашему магазину. Продавцы подобрали нам идеально подходящего питомца и все необходимое для его комфортной жизни. Цены сравнивали с популярным на ютубе магазином и оказалось выгоднее примерно 4 раза... Поэтому рекомендую данный магазин! Наблюдать за хамелеоном – это настоящее удовольствие! Он такой красивый и невозмутимый, что даже наш кот часто замирает, наблюдая за ним и медитирует)) Особенно радует, что хамелеон совсем не прихотлив в уходе. Спасибо за такого замечательного питомца и прекрасное обслуживание! \""
+                      - link "Читать весь отзыв на Яндекс" [ref=e1200] [cursor=pointer]:
+                        - /url: https://yandex.ru/maps/org/1685060502/reviews?reviews%5BpublicId%5D=a8x0mzqrqph233khkfy06559y0&si=r20253mqyd66bn9a23yjzgma60&utm_source=review
+                  - generic [ref=e1201]:
+                    - button "←" [disabled]
+                    - generic [ref=e1202]:
+                      - generic [ref=e1203] [cursor=pointer]
+                      - generic [ref=e1204] [cursor=pointer]
+                      - generic [ref=e1205] [cursor=pointer]
+                      - generic [ref=e1206] [cursor=pointer]
+                    - button "→" [ref=e1207] [cursor=pointer]
+              - generic [ref=e1208]:
+                - generic [ref=e1209]:
+                  - heading "О нас" [level=3] [ref=e1211]
+                  - generic [ref=e1217]:
+                    - paragraph [ref=e1218]: Когда-то каждый из нас мечтал о своём необычном друге — хамелеоне, агаме или даже маленьком драконе.
+                    - paragraph [ref=e1219]: В «Планете Экзотики» мы делаем эти мечты реальностью уже 12 лет. За это время больше 140 000 людей нашли питомца, который меняет их жизнь каждый день.
+                    - generic [ref=e1220]:
+                      - button "Подробнее о нас" [ref=e1221] [cursor=pointer]
+                      - button "Связаться с нами" [ref=e1222] [cursor=pointer]
+                - generic [ref=e1224]:
+                  - heading "Мы всегда рядом!" [level=3] [ref=e1226]
+                  - generic [ref=e1228]:
+                    - generic [ref=e1229]:
+                      - generic [ref=e1232]:
+                        - generic [aria-hidden] [ref=e1233]: 
+                        - text: Зоологи с опытом 5+ лет
+                      - generic [ref=e1236]:
+                        - generic [aria-hidden] [ref=e1237]: 
+                        - text: Консультируем ежедневнос 11:00 до 20:00
+                      - generic [ref=e1240]:
+                        - generic [aria-hidden] [ref=e1241]: 
+                        - text: Отвечаем в мессенджерах и соцсетях
+                      - generic [ref=e1244]:
+                        - generic [aria-hidden] [ref=e1245]: 
+                        - text: Помогаем с питанием, поведением и уходом
+                    - button "Связаться со службой заботы" [ref=e1247] [cursor=pointer]
+          - generic [ref=e1251]:
+            - link [ref=e1255] [cursor=pointer]:
+              - /url: "#"
+            - generic [ref=e1256]:
+              - link:
+                - /url: "#"
+            - link [ref=e1257] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e1258]:
+                - text: сравнить товары
+                - strong [ref=e1259]: (0)
+            - button "закрыть" [ref=e1260] [cursor=pointer]
+          - generic [ref=e1266]:
+            - generic [ref=e1267] [cursor=pointer]: Закрыть окно
+            - generic [ref=e1268]: (Окно закроется через сек.)
+            - generic [ref=e1272]:
+              - generic [ref=e1273]: "Количество: 1"
+              - link "Перейти в корзину" [ref=e1278] [cursor=pointer]:
+                - /url: /cart/
+        - generic [ref=e1279]:
+          - generic [ref=e1281]:
+            - generic [ref=e1282]:
+              - link [ref=e1283] [cursor=pointer]:
+                - /url: /
+                - img "Exotic Planet" [ref=e1284]
+              - text: ИП ЧЕЧУЛИН НИКОЛАЙ АЛЕКСАНДРОВИЧ ОГРН 318774600685301
+            - generic [ref=e1287]:
+              - heading "Компания" [level=3] [ref=e1288]
+              - list [ref=e1290]:
+                - listitem [ref=e1291]:
+                  - link "О нас" [ref=e1292] [cursor=pointer]:
+                    - /url: /about_us/
+                - listitem [ref=e1293]:
+                  - link "Блог" [ref=e1294] [cursor=pointer]:
+                    - /url: /blog/
+                - listitem [ref=e1295]:
+                  - link "Отзывы клиентов" [ref=e1296] [cursor=pointer]:
+                    - /url: https://yandex.ru/maps/org/planeta_ekzotiki/76415813501/reviews/
+                - listitem [ref=e1297]:
+                  - link "Контакты" [ref=e1298] [cursor=pointer]:
+                    - /url: /contacts/
+            - generic [ref=e1300]:
+              - heading "Информация" [level=3] [ref=e1301]
+              - list [ref=e1303]:
+                - listitem [ref=e1304]:
+                  - link "Доставка и оплата" [ref=e1305] [cursor=pointer]:
+                    - /url: /about_us/#dostavka
+                - listitem [ref=e1306]:
+                  - link "Гарантии" [ref=e1307] [cursor=pointer]:
+                    - /url: /about_us/#guarantees
+                - listitem [ref=e1308]:
+                  - link "Обмен и возврат" [ref=e1309] [cursor=pointer]:
+                    - /url: "#"
+                - listitem [ref=e1310]:
+                  - link "Политика конфиденциальности персональных данных" [ref=e1311] [cursor=pointer]:
+                    - /url: /site/soglashenie-na-obrabotku-personalnykh-dannykh/
+            - generic [ref=e1313]:
+              - heading "Мы в сети" [level=3] [ref=e1314]
+              - list [ref=e1316]:
+                - listitem [ref=e1317]:
+                  - link "ВКонтакте" [ref=e1318] [cursor=pointer]:
+                    - /url: https://vk.com/planetexotic
+                - listitem [ref=e1324]:
+                  - link "Youtube" [ref=e1325] [cursor=pointer]:
+                    - /url: https://www.youtube.com/channel/UCypTvt9_LuFR-nuriFzQAlQ
+                - listitem [ref=e1331]:
+                  - link "Telegram" [ref=e1332] [cursor=pointer]:
+                    - /url: https://t.me/Planetexotic
+            - generic [ref=e1339]:
+              - heading "Контакты" [level=3] [ref=e1340]
+              - generic [ref=e1341]:
+                - link "8 (499) 390-23-93" [ref=e1343] [cursor=pointer]:
+                  - /url: tel:+74993902393
+                - generic [ref=e1347]: Ежедневно с 11:00 до 22:00.
+                - generic [ref=e1349]: Москва, Банный переулок, д. 2, стр. 2 (м. «Проспект Мира»)
+          - generic [ref=e1353]: © 2026 Планета Экзотики
+        - generic [ref=e1357]:
+          - link "Избранное 0" [ref=e1359] [cursor=pointer]:
+            - /url: /search/?_balance_type=favorites
+            - generic [ref=e1360]:
+              - generic: Избранное
+              - generic [ref=e1363]: "0"
+          - link "0 Корзина 0 ₽" [ref=e1365] [cursor=pointer]:
+            - /url: /cart/
+            - generic [ref=e1366]:
+              - generic [ref=e1367]: "0"
+              - generic [ref=e1372]:
+                - strong [ref=e1373]: Корзина
+                - strong [ref=e1375]: 0 ₽
+      - generic:
+        - generic:
+          - button "Toggle popover" [ref=e1376] [cursor=pointer]
+          - dialog
+```
+
+# Test source
+
+```ts
+  1  | import { Page, Locator } from '@playwright/test';
+  2  | import { BasePage } from './BasePage';
+  3  | 
+  4  | export class HomePage extends BasePage {
+  5  |     readonly searchInput: Locator;
+  6  |     readonly searchSuggestions: Locator;
+  7  |     readonly searchSuggestionItem: Locator;
+  8  | 
+  9  |     readonly phoneLink: Locator;
+  10 |     readonly consultBtn: Locator;
+  11 |     readonly cartIcon: Locator;
+  12 |     readonly cartCounter: Locator;
+  13 | 
+  14 |     constructor(page: Page) {
+  15 |         super(page);
+  16 | 
+  17 |         this.searchInput = page.locator('.site-search__input:visible').first();
+  18 |         this.searchSuggestions = page.locator('.autocomplete-suggestions:visible').first();
+  19 |         this.searchSuggestionItem = page.locator('.autocomplete-suggestion:visible').first();
+  20 | 
+  21 |         this.phoneLink = page.locator('.callback-info__main-num-text');
+  22 |         this.consultBtn = page.locator('a[href="https://taplink.cc/planetexotic"]');
+  23 | 
+  24 |         this.cartIcon = page.locator('.site-actions__btn_cart a:visible').first();
+  25 |         this.cartCounter = page.locator('.js-minicart-count:visible').first();
+  26 |     }
+  27 | 
+  28 |     async performSearch(query: string) {
+  29 |         await this.searchInput.click();
+  30 |         await this.searchInput.fill(query);
+  31 |         await this.searchInput.press('Enter');
+  32 |     }
+  33 | 
+  34 |     async expectSuggestionsToBeVisible() {
+> 35 |         await this.searchSuggestions.waitFor({ state: 'visible' });
+     |                                      ^ TimeoutError: locator.waitFor: Timeout 15000ms exceeded.
+  36 |     }
+  37 | }
+  38 | 
+```
