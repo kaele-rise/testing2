@@ -21,8 +21,7 @@ export default defineConfig({
         workers: process.env.CI ? 1 : undefined,
 
         /* Репортеры: HTML-файл (для артефактов) и list (чтобы видеть прогресс в консоли) */
-        reporter: [['html', { open: 'never' }], ['list']],
-
+        reporter: process.env.CI ? 'blob' : [['html', { open: 'never' }], ['list']],
         /* Общие настройки для всех проектов */
         use: {
             /* Базовый URL для page.goto('/') */
