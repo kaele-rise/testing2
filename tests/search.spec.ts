@@ -26,4 +26,38 @@ test.describe('TC-03: Поиск (Page Object Model)', () => {
         await homePage.performSearch('zxqwv1234!@#$');
         await searchPage.expectNoResults();
     });
+        // 4. Проверка выпадающих подсказок
+    test('4. Проверка выпадающих подсказок (Autocomplete)', async () => {
+        // Вводим часть слова, чтобы сработали подсказки
+        await homePage.searchInput.click();
+        await homePage.searchInput.fill('пау');
+        
+        // Проверяем, что блок подсказок и сам элемент подсказки появились
+        await homePage.expectSuggestionsToBeVisible();
+        await expect(homePage.searchSuggestionItem).toBeVisible();
+    });
+
+    // 5. Поиск заглавными буквами
+    test('5. Поиск не зависит от регистра (Caps Lock)', async () => {
+        // Ищем то же слово, но капсом
+        await homePage.performSearch('ПАУК');
+        await searchPage.expectResultsFound();
+    });
+
+    // 6. Поиск с лишними пробелами
+    test('6. Поиск с лишними пробелами по краям', async () => {
+        // Пользователи часто случайно ставят пробелы. Сайт должен их игнорировать.
+        await homePage.performSearch('  паук  ');
+        await searchPage.expectResultsFound();
+    });
+
+    // 7. Проверка, что поиск по Enter работает
+    test('7. Поиск по нажатию клавиши Enter', async () => {
+        // Хотя performSearch уже использует Enter, проверим это явно
+        await homePage.searchInput.fill('паук');
+        await homePage.searchInput.press('Enter');
+        
+        // Ожидаем переход на страницу результатов
+        await searchPage.expectResultsFound();
+    });
 });
