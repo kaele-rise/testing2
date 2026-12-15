@@ -4,6 +4,7 @@ Gnoly4-Коробенко
 TecMD-Мишагин
 SamKV6-Кониченко
 ltwworker-Голубев
+Beliartd-Новосельцева
 # PlanetExotic — чеклист релиза
 
 
