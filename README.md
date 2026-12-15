@@ -3,7 +3,7 @@ Cotty2-Кузнецов
 Gnoly4-Коробенко 
 TecMD-Мишагин
 SamKV6-Кониченко
-
+ltwworker-Голубев
 # PlanetExotic — чеклист релиза
 
 
