@@ -5,6 +5,7 @@ TecMD-Мишагин
 SamKV6-Кониченко
 ltwworker-Голубев
 Beliartd-Новосельцева
+kaele-rise-Ходоров
 # PlanetExotic — чеклист релиза
 
 
