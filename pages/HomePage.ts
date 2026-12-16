@@ -19,7 +19,7 @@ export class HomePage extends BasePage {
         this.searchSuggestionItem = page.locator('.autocomplete-suggestion:visible').first();
 
         this.phoneLink = page.locator('.callback-info__main-num-text');
-        this.consultBtn = page.locator('a[href="https://taplink.cc/planetexotic"]');
+        this.consultBtn = page.getByRole('link', { name: 'Консультация эксперта', exact: true });
 
         this.cartIcon = page.locator('.site-actions__btn_cart a:visible').first();
         this.cartCounter = page.locator('.js-minicart-count:visible').first();
